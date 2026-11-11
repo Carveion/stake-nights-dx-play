@@ -1,0 +1,7 @@
+STAKE NIGHTS DX build
+built: 2026-11-09T17:43:43.899Z
+source fingerprint (sha256 of shipped files, before stamping): 87765dd7ff80eb5b
+overflow gate: arcade
+overflow hits: n/a
+overflow report: arcade pass; backup aa7e153431b4df72 kept
+release build: NO (DEV BUILD ribbon on the title screen)

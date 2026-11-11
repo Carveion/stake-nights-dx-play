@@ -1,0 +1,6 @@
+html, body { margin: 0; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-text-size-adjust: 100%; height: 100%; background: #0a0c24; overflow: hidden; }
+body { display: flex; align-items: center; justify-content: center; }
+#stake-nights-dx { position: relative; display: flex; align-items: center; justify-content: center; width: 100vw; height: 100vh; height: 100dvh; box-sizing: border-box; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.sndx-canvas { display: block; image-rendering: crisp-edges; image-rendering: pixelated; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.vn-sr, .vn-sr-buttons { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+.vn-name-input { position: absolute; box-sizing: border-box; border: 2px solid #f8b030; background: #0a0c24; color: #ffffff; font-family: monospace; text-transform: uppercase; padding: 0 4px; outline: none; z-index: 5; }

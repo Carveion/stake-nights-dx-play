@@ -1,0 +1,17 @@
+{
+  "name": "stake-nights-dx",
+  "version": "1.0.0",
+  "description": "STAKE NIGHTS DX: arcade pixel-art browser dice game (Classic + High Stakes).",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "socket.io": "^4.8.1"
+  }
+}
