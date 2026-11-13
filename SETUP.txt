@@ -1,11 +1,15 @@
-STAKE NIGHTS DX — arcade pass
+STAKE NIGHTS DX — result pass
 
-This is a visual polish on top of backup fingerprint aa7e153431b4df72.
-The backup zip is unchanged. This build is not that backup.
+Built on the arcade pass (fingerprint 87765dd7ff80eb5b). New build fingerprint: e4838979d01ada11
+(full overflow gate, 0 hits — release build, no DEV ribbon).
+
+Changes: new round-end result window, bigger/longer event cards (bold arcade title tab, larger
+kicker/continue hint) with no screen flashes, synthesized roll/rattle/landing sounds (respect
+mute + volume), x2/x4 dice badges that never overlap, and the dice tray cleared at the start of
+every turn. Details: REPORT.md.
 
 Direct play (local / bots): open Stake-Nights-DX.html
 Folder play: open index.html
 Online: npm install --omit=dev && PORT=4317 npm start
 
 Same rules and saves (stake-nights-dx-save, format 2).
-Reactions: the emoji row on the board. Online rooms broadcast them to the table.

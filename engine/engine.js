@@ -513,14 +513,16 @@ export function computeResult(players) {
   });
   const winnerRows = standings.filter((s) => s.winner);
   const winners = winnerRows.map((s) => s.playerId);
+  // Grammar: the human seat is named "You" → "You win!", everyone else "Bea wins!".
+  const wins = (name) => (/^you$/i.test(String(name).trim()) ? ' win' : ' wins');
   const banner = winnerRows.length === 1
-    ? winnerRows[0].name + ' wins!'
+    ? winnerRows[0].name + wins(winnerRows[0].name) + '!'
     : "It's a tie. " + joinNames(winnerRows.map((s) => s.name)) + ' share the win';
   let tiebreakNote = null;
   if (winnerRows.length === 1) {
     const top = winnerRows[0];
     const runnerUp = standings.find((s) => !s.winner && s.money === top.money);
-    if (runnerUp) tiebreakNote = top.name + ' wins on money cards (' + top.moneyCards + ' to ' + runnerUp.moneyCards + ')';
+    if (runnerUp) tiebreakNote = top.name + wins(top.name) + ' on money cards (' + top.moneyCards + ' to ' + runnerUp.moneyCards + ')';
   }
   return { standings, winners, banner, tiebreakNote };
 }
