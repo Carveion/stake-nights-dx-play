@@ -124,22 +124,22 @@ const PLAYER_MARKER_GLYPHS = Object.freeze(['●', '■', '▲', '◆', '★']);
 /**
  * Casinos. `name` is the label (§3.1). `sentenceName` is the form used inside
  * sentences (event cards, Buy Casino announcement), capitalized for the start
- * of a sentence; use casinoSentenceName() for mid-sentence ("the Wynn").
+ * of a sentence; use casinoSentenceName() for mid-sentence ("the Sakura Tower").
  */
 const CASINOS = Object.freeze([
-  Object.freeze({ id: 1, name: 'Bellagio', sentenceName: 'The Bellagio' }),
-  Object.freeze({ id: 2, name: 'Caesars Palace', sentenceName: 'Caesars Palace' }),
-  Object.freeze({ id: 3, name: 'MGM Grand', sentenceName: 'The MGM Grand' }),
-  Object.freeze({ id: 4, name: 'The Venetian', sentenceName: 'The Venetian' }),
-  Object.freeze({ id: 5, name: 'Luxor', sentenceName: 'The Luxor' }),
-  Object.freeze({ id: 6, name: 'Wynn', sentenceName: 'The Wynn' }),
+  Object.freeze({ id: 1, name: 'Neon Koi', short: 'Koi', sentenceName: 'The Neon Koi' }),
+  Object.freeze({ id: 2, name: 'Roma Royale', short: 'Roma', sentenceName: 'The Roma Royale' }),
+  Object.freeze({ id: 3, name: 'Jade Tiger', short: 'Tiger', sentenceName: 'The Jade Tiger' }),
+  Object.freeze({ id: 4, name: 'Grand Lagoon', short: 'Lagoon', sentenceName: 'The Grand Lagoon' }),
+  Object.freeze({ id: 5, name: 'Sun Temple', short: 'Temple', sentenceName: 'The Sun Temple' }),
+  Object.freeze({ id: 6, name: 'Sakura Tower', short: 'Sakura', sentenceName: 'The Sakura Tower' }),
 ]);
 
 /**
  * Sentence-form casino name.
  * @param {number} casinoId 1..6
- * @param {{ midSentence?: boolean }} [opts] midSentence → leading "The" becomes "the" ("acquires the Wynn")
- * @returns {string} e.g. "The Wynn", "the Wynn", "Caesars Palace"
+ * @param {{ midSentence?: boolean }} [opts] midSentence → leading "The" becomes "the" ("acquires the Sakura Tower")
+ * @returns {string} e.g. "The Sakura Tower", "the Sakura Tower"
  */
 function casinoSentenceName(casinoId, opts = {}) {
   const s = CASINOS[casinoId - 1].sentenceName;
@@ -198,7 +198,7 @@ const POWER = Object.freeze({
 const POWERS = Object.freeze([
   Object.freeze({ id: POWER.BUY_CASINO, label: 'Buy Casino', condition: 'Roll a total of 30+ · pay half your dice' }),
   Object.freeze({ id: POWER.DICE_HEIST, label: 'Dice Heist', condition: 'Roll three 6s · free' }),
-  Object.freeze({ id: POWER.DIRECTOR, label: 'Director', condition: 'Roll three 5s for Immunity · pay 2 dice' }),
+  Object.freeze({ id: POWER.DIRECTOR, label: 'Immunity', condition: 'Roll three 5s for Immunity · pay 2 dice' }),
   Object.freeze({ id: POWER.SHIFT_BET, label: 'Shift Bet', condition: 'Dice on all 6 casinos · pay 1 die' }),
 ]);
 
@@ -593,8 +593,8 @@ function buildEventDeck(draft) {
 /**
  * Card text with "{casino}" filled in.
  * With a casino id, the sentence-form name is used: capitalized at the start of
- * a sentence ("The Wynn is renovated!"), lower-case article mid-sentence
- * ("acquires the Wynn!"). With null (immune), "{casino}" becomes "a casino".
+ * a sentence ("The Sakura Tower is renovated!"), lower-case article mid-sentence
+ * ("acquires the Sakura Tower!"). With null (immune), "{casino}" becomes "a casino".
  * @param {string} cardId
  * @param {number|null} casinoId
  * @returns {string}
@@ -1196,7 +1196,7 @@ function doPower(draft, action, events) {
     events.push({ type: 'diceHeist', playerId: player.id, targetId: targetPlayer.id, text });
   } else if (power === POWER.DIRECTOR) {
     player.immunity = true;
-    const text = 'Director! ' + player.name + ' paid ' + diceWord(spent) + ' for Immunity!';
+    const text = 'Immunity! ' + player.name + ' paid ' + diceWord(spent) + ' to dodge the next event!';
     events.push({ type: 'powerUsed', playerId: player.id, power, spent, text });
     events.push({ type: 'immunityGained', playerId: player.id });
   } else if (power === POWER.SHIFT_BET) {
@@ -1421,7 +1421,7 @@ function waitingText(state) {
 }
 
 /**
- * Event panel line: "Renovation! Wynn is renovated! ... (Drawn by Alice)" or the
+ * Event panel line: "Renovation! The Sakura Tower is renovated! ... (Drawn by Alice)" or the
  * round-start text "Waiting for the first turn...".
  * @param {object} state
  * @returns {string}
@@ -1483,6 +1483,7 @@ __export("S2C", function () { return S2C; });
 __export("normalizeRoomCode", function () { return normalizeRoomCode; });
 __export("generateRoomCode", function () { return generateRoomCode; });
 __export("sanitizeName", function () { return sanitizeName; });
+__export("isBlockedName", function () { return isBlockedName; });
 __export("sanitizeAction", function () { return sanitizeAction; });
 __export("validateClientMessage", function () { return validateClientMessage; });
 __export("redactState", function () { return redactState; });
@@ -1577,7 +1578,20 @@ function sanitizeName(name) {
   if (typeof name !== 'string') return null;
   const n = name.replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim();
   if (n.length === 0 || [...n].length > MAX_NAME_LENGTH) return null;
-  return n;
+  return isBlockedName(n) ? 'Player' : n;
+}
+
+/**
+ * Basic profanity screen for public room names (Steam / rating requirement for user-generated text).
+ * Folds case, common leetspeak and separators, then looks for blocked stems. Deliberately small:
+ * it stops the obvious cases without rejecting ordinary names.
+ */
+const BLOCKED_STEMS = ['fuck', 'shit', 'cunt', 'bitch', 'nigg', 'faggot', 'retard', 'whore', 'slut', 'rapist', 'nazi', 'hitler', 'pussy', 'penis', 'vagina', 'porn', 'twat', 'wank', 'kike', 'chink'];
+function isBlockedName(name) {
+  const folded = String(name).toLowerCase()
+    .replace(/[@4]/g, 'a').replace(/[3]/g, 'e').replace(/[1!|]/g, 'i').replace(/[0]/g, 'o').replace(/[5$]/g, 's').replace(/[7]/g, 't')
+    .replace(/[^a-z]/g, '');
+  return BLOCKED_STEMS.some((w) => folded.includes(w));
 }
 
 function isObj(x) {

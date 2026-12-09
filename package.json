@@ -12,6 +12,6 @@
   },
   "license": "UNLICENSED",
   "dependencies": {
-    "socket.io": "^4.8.1"
+    "socket.io": "^4.8.4"
   }
 }

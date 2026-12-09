@@ -1,7 +1,7 @@
 STAKE NIGHTS DX build
-built: 2026-11-13T11:28:55.339Z
-source fingerprint (sha256 of shipped files, before stamping): e4838979d01ada11
+built: 2026-12-07T07:29:58.484Z
+source fingerprint (sha256 of shipped files, before stamping): f91dff2e75cb37a3
 overflow gate: full
 overflow hits: 0
-overflow report: selfcheck-out/dist-gate-1098472/report.md
+overflow report: selfcheck-out/dist-gate-12055/report.md
 release build: yes

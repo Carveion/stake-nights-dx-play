@@ -8,7 +8,7 @@ This file is the rules text the engine (`engine/`) implements. It follows MASTER
 - **Player name:** max 12 characters.
 - **Rounds:** 4.
 - **Dice:** 8 standard six-sided dice per player per round (reset to 8 at the start of every round).
-- **Casinos:** 6, numbered 1 to 6. Casino *n* is bet on with dice showing *n*: 1 Bellagio, 2 Caesars Palace, 3 MGM Grand, 4 The Venetian, 5 Luxor, 6 Wynn.
+- **Casinos:** 6, numbered 1 to 6. Casino *n* is bet on with dice showing *n*: 1 Neon Koi, 2 Roma Royale, 3 Jade Tiger, 4 The Grand Lagoon, 5 Sun Temple, 6 Sakura Tower.
 - **Special dice:** none in Classic (no neutral/white dice, no big dice). High Stakes adds the one-off Golden Die.
 - **Timers:** none. Turns are untimed.
 
@@ -36,7 +36,7 @@ This file is the rules text the engine (`engine/`) implements. It follows MASTER
    - Bills [$70k], A=2, B=2: nobody is paid.
 
 ### Round end
-"Round X of 4 complete". Each player has a *This round* and *Total* row. Below that: the payout list ("Bellagio paid Alice $90,000", or "No casino paid out this round.") and, in High Stakes, a separate power-payout list. Every player presses **Next round**; players who have pressed it see "Waiting for <names>…". The next round starts only when all players have confirmed. (After round 4 the game goes straight to the final results.)
+"Round X of 4 complete". Each player has a *This round* and *Total* row. Below that: the payout list ("Neon Koi paid Alice $90,000", or "No casino paid out this round.") and, in High Stakes, a separate power-payout list. Every player presses **Next round**; players who have pressed it see "Waiting for <names>…". The next round starts only when all players have confirmed. (After round 4 the game goes straight to the final results.)
 
 ### Game end (after round 4)
 - Sort by total money, highest first.
@@ -51,9 +51,9 @@ This file is the rules text the engine (`engine/`) implements. It follows MASTER
 ### Event deck
 17 cards. A fresh deck is built and shuffled at the start of every round; cards are drawn without replacement. If the deck runs out mid-round, no more events happen that round.
 
-The current player draws one card **before every roll except the very first roll of each round** (seat 1's opening turn), resolves it, and then rolls. The card is shown as the last event, e.g. "Renovation! The Wynn is renovated! Its total value is DOUBLED. (Drawn by Alice)". Before the first draw of a round the panel shows "Waiting for the first turn...".
+The current player draws one card **before every roll except the very first roll of each round** (seat 1's opening turn), resolves it, and then rolls. The card is shown as the last event, e.g. "Renovation! The Sakura Tower is renovated! Its total value is DOUBLED. (Drawn by Alice)". Before the first draw of a round the panel shows "Waiting for the first turn...".
 
-In card text, "{casino}" is the casino's sentence-form name: The Bellagio, Caesars Palace, The MGM Grand, The Venetian, The Luxor, The Wynn (with a lower-case "the" mid-sentence, e.g. "A mystery buyer acquires the Wynn!").
+In card text, "{casino}" is the casino's sentence-form name: The Neon Koi, Roma Royale, The Jade Tiger, The Grand Lagoon, The Sun Temple, The Sakura Tower (with a lower-case "the" mid-sentence, e.g. "A mystery buyer acquires the Sakura Tower!").
 
 Cards that target "{casino}" choose one casino uniformly at random from casinos that are **not closed**. If that casino has no bills left, the effect simply does nothing to money.
 

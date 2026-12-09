@@ -23,22 +23,22 @@ export const PLAYER_MARKER_GLYPHS = Object.freeze(['●', '■', '▲', '◆', '
 /**
  * Casinos. `name` is the label (§3.1). `sentenceName` is the form used inside
  * sentences (event cards, Buy Casino announcement), capitalized for the start
- * of a sentence; use casinoSentenceName() for mid-sentence ("the Wynn").
+ * of a sentence; use casinoSentenceName() for mid-sentence ("the Sakura Tower").
  */
 export const CASINOS = Object.freeze([
-  Object.freeze({ id: 1, name: 'Bellagio', sentenceName: 'The Bellagio' }),
-  Object.freeze({ id: 2, name: 'Caesars Palace', sentenceName: 'Caesars Palace' }),
-  Object.freeze({ id: 3, name: 'MGM Grand', sentenceName: 'The MGM Grand' }),
-  Object.freeze({ id: 4, name: 'The Venetian', sentenceName: 'The Venetian' }),
-  Object.freeze({ id: 5, name: 'Luxor', sentenceName: 'The Luxor' }),
-  Object.freeze({ id: 6, name: 'Wynn', sentenceName: 'The Wynn' }),
+  Object.freeze({ id: 1, name: 'Neon Koi', short: 'Koi', sentenceName: 'The Neon Koi' }),
+  Object.freeze({ id: 2, name: 'Roma Royale', short: 'Roma', sentenceName: 'The Roma Royale' }),
+  Object.freeze({ id: 3, name: 'Jade Tiger', short: 'Tiger', sentenceName: 'The Jade Tiger' }),
+  Object.freeze({ id: 4, name: 'Grand Lagoon', short: 'Lagoon', sentenceName: 'The Grand Lagoon' }),
+  Object.freeze({ id: 5, name: 'Sun Temple', short: 'Temple', sentenceName: 'The Sun Temple' }),
+  Object.freeze({ id: 6, name: 'Sakura Tower', short: 'Sakura', sentenceName: 'The Sakura Tower' }),
 ]);
 
 /**
  * Sentence-form casino name.
  * @param {number} casinoId 1..6
- * @param {{ midSentence?: boolean }} [opts] midSentence → leading "The" becomes "the" ("acquires the Wynn")
- * @returns {string} e.g. "The Wynn", "the Wynn", "Caesars Palace"
+ * @param {{ midSentence?: boolean }} [opts] midSentence → leading "The" becomes "the" ("acquires the Sakura Tower")
+ * @returns {string} e.g. "The Sakura Tower", "the Sakura Tower"
  */
 export function casinoSentenceName(casinoId, opts = {}) {
   const s = CASINOS[casinoId - 1].sentenceName;
@@ -97,7 +97,7 @@ export const POWER = Object.freeze({
 export const POWERS = Object.freeze([
   Object.freeze({ id: POWER.BUY_CASINO, label: 'Buy Casino', condition: 'Roll a total of 30+ · pay half your dice' }),
   Object.freeze({ id: POWER.DICE_HEIST, label: 'Dice Heist', condition: 'Roll three 6s · free' }),
-  Object.freeze({ id: POWER.DIRECTOR, label: 'Director', condition: 'Roll three 5s for Immunity · pay 2 dice' }),
+  Object.freeze({ id: POWER.DIRECTOR, label: 'Immunity', condition: 'Roll three 5s for Immunity · pay 2 dice' }),
   Object.freeze({ id: POWER.SHIFT_BET, label: 'Shift Bet', condition: 'Dice on all 6 casinos · pay 1 die' }),
 ]);
 

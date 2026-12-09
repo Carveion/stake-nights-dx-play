@@ -22,6 +22,9 @@ export async function attachOnline(httpServer, opts = {}) {
     serveClient: true,
     pingInterval: 10000,
     pingTimeout: 8000,
+    // Desktop (Steam) build loads the game from app://stake-nights-dx and connects here cross-origin.
+    // Extra origins: SNX_ALLOWED_ORIGINS="https://a.example,https://b.example". Same-origin browsers are unaffected.
+    cors: { origin: ['app://stake-nights-dx', ...String(process.env.SNX_ALLOWED_ORIGINS || '').split(',').map((x) => x.trim()).filter(Boolean)] },
   });
   const timers = {
     now: () => Date.now(),

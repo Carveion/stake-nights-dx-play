@@ -1,12 +1,13 @@
-STAKE NIGHTS DX — result pass
+STAKE NIGHTS DX — audit fixes (2026-12-07)
 
-Built on the arcade pass (fingerprint 87765dd7ff80eb5b). New build fingerprint: e4838979d01ada11
-(full overflow gate, 0 hits — release build, no DEV ribbon).
+Built on the Steam polish pass. New build fingerprint: f91dff2e75cb37a3
+(full overflow gate, 4366 states, 0 hits — release build, no DEV ribbon).
 
-Changes: new round-end result window, bigger/longer event cards (bold arcade title tab, larger
-kicker/continue hint) with no screen flashes, synthesized roll/rattle/landing sounds (respect
-mute + volume), x2/x4 dice badges that never overlap, and the dice tray cleared at the start of
-every turn. Details: REPORT.md.
+Changes: the game fills the browser window by default (FILL scaling) and re-fits when going
+fullscreen; portrait tablets use the stacked layout; the first roll of every round tumbles again;
+unique casino-lane letters; hot-seat names in the tray; phone header, coach tip, toast and ROLL
+button overlap fixes; fictional casinos, neon results/mode/setup screens and coach tips from the
+Steam polish pass. Details: CHANGELOG in the source package.
 
 Direct play (local / bots): open Stake-Nights-DX.html
 Folder play: open index.html

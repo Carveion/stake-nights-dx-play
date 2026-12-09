@@ -87,7 +87,20 @@ export function sanitizeName(name) {
   if (typeof name !== 'string') return null;
   const n = name.replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim();
   if (n.length === 0 || [...n].length > MAX_NAME_LENGTH) return null;
-  return n;
+  return isBlockedName(n) ? 'Player' : n;
+}
+
+/**
+ * Basic profanity screen for public room names (Steam / rating requirement for user-generated text).
+ * Folds case, common leetspeak and separators, then looks for blocked stems. Deliberately small:
+ * it stops the obvious cases without rejecting ordinary names.
+ */
+const BLOCKED_STEMS = ['fuck', 'shit', 'cunt', 'bitch', 'nigg', 'faggot', 'retard', 'whore', 'slut', 'rapist', 'nazi', 'hitler', 'pussy', 'penis', 'vagina', 'porn', 'twat', 'wank', 'kike', 'chink'];
+export function isBlockedName(name) {
+  const folded = String(name).toLowerCase()
+    .replace(/[@4]/g, 'a').replace(/[3]/g, 'e').replace(/[1!|]/g, 'i').replace(/[0]/g, 'o').replace(/[5$]/g, 's').replace(/[7]/g, 't')
+    .replace(/[^a-z]/g, '');
+  return BLOCKED_STEMS.some((w) => folded.includes(w));
 }
 
 function isObj(x) {

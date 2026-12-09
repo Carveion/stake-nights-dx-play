@@ -34,8 +34,8 @@ export function buildEventDeck(draft) {
 /**
  * Card text with "{casino}" filled in.
  * With a casino id, the sentence-form name is used: capitalized at the start of
- * a sentence ("The Wynn is renovated!"), lower-case article mid-sentence
- * ("acquires the Wynn!"). With null (immune), "{casino}" becomes "a casino".
+ * a sentence ("The Sakura Tower is renovated!"), lower-case article mid-sentence
+ * ("acquires the Sakura Tower!"). With null (immune), "{casino}" becomes "a casino".
  * @param {string} cardId
  * @param {number|null} casinoId
  * @returns {string}

@@ -393,7 +393,7 @@ function doPower(draft, action, events) {
     events.push({ type: 'diceHeist', playerId: player.id, targetId: targetPlayer.id, text });
   } else if (power === POWER.DIRECTOR) {
     player.immunity = true;
-    const text = 'Director! ' + player.name + ' paid ' + diceWord(spent) + ' for Immunity!';
+    const text = 'Immunity! ' + player.name + ' paid ' + diceWord(spent) + ' to dodge the next event!';
     events.push({ type: 'powerUsed', playerId: player.id, power, spent, text });
     events.push({ type: 'immunityGained', playerId: player.id });
   } else if (power === POWER.SHIFT_BET) {
@@ -618,7 +618,7 @@ export function waitingText(state) {
 }
 
 /**
- * Event panel line: "Renovation! Wynn is renovated! ... (Drawn by Alice)" or the
+ * Event panel line: "Renovation! The Sakura Tower is renovated! ... (Drawn by Alice)" or the
  * round-start text "Waiting for the first turn...".
  * @param {object} state
  * @returns {string}
